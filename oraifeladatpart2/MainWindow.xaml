@@ -1,0 +1,62 @@
+﻿<Window x:Class="PizzaOrderApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:oraifeladatpart2"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Válassz tészta alapot:" FontWeight="Bold" />
+        <ListBox x:Name="TesztaListBox" Grid.Row="1" Height="70" SelectionMode="Single" >
+            <ListBoxItem>vékony</ListBoxItem>
+            <ListBoxItem>normál</ListBoxItem>
+            <ListBoxItem>extra vastag</ListBoxItem>
+        </ListBox>
+
+        <StackPanel Grid.Row="2" Margin="0,10,0,0" Orientation="Horizontal" VerticalAlignment="Center">
+            <TextBlock Text="Válassz méretet:" FontWeight="Bold" VerticalAlignment="Center" />
+            <ComboBox x:Name="MeretComboBox" Width="120" Margin="10,0,0,0">
+                <ComboBoxItem>kicsi</ComboBoxItem>
+                <ComboBoxItem>közepes</ComboBoxItem>
+                <ComboBoxItem>nagy</ComboBoxItem>
+            </ComboBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Margin="0,10,0,0">
+            <TextBlock Text="Válassz feltéteket:" FontWeight="Bold" />
+            <StackPanel Orientation="Horizontal" Margin="0,5,0,0" >
+                <CheckBox x:Name="SajtCheckBox" Content="sajt" Margin="0,0,10,0"/>
+                <CheckBox x:Name="SonkaCheckBox" Content="sonka" Margin="0,0,10,0"/>
+                <CheckBox x:Name="GombaCheckBox" Content="gomba" Margin="0,0,10,0"/>
+                <CheckBox x:Name="OlivaCheckBox" Content="olívabogyó" Margin="0,0,10,0"/>
+                <CheckBox x:Name="KolbászCheckBox" Content="kolbász" Margin="0,0,10,0"/>
+                <CheckBox x:Name="PaprikaCheckBox" Content="paprika" Margin="0,0,10,0"/>
+                <CheckBox x:Name="TükörtojásCheckBox" Content="tükörtojás" Margin="0,0,10,0"/>
+                <CheckBox x:Name="KukoricaCheckBox" Content="kukorica" />
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Margin="0,10,0,0">
+            <TextBlock Text="Válaszd ki, hogyan kéred átvenni:" FontWeight="Bold" />
+            <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                <RadioButton x:Name="HazhozRadioButton" Content="Házhozszállítás" GroupName="Atvetel" Margin="0,0,10,0"/>
+                <RadioButton x:Name="SzemelyesRadioButton" Content="Személyes átvétel" GroupName="Atvetel" />
+            </StackPanel>
+        </StackPanel>
+
+        <Button x:Name="RendelesButton" Content="Rendelés leadása" Click="RendelesButton_Click" />
+
+
+        <TextBlock x:Name="EredmenyTextBlock" Grid.Row="6" Margin="0,20,0,0" TextWrapping="Wrap" />
+    </Grid>
+</Window>
